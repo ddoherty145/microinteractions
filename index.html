@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microinteractions Assignment</title>
+  <style>
+    /* ==================== CSS VARIABLES ==================== */
+    :root {
+      --primary-color: #6366f1;
+      --secondary-color: #8b5cf6;
+      --success-color: #10b981;
+      
+      /* Timing parameters */
+      --timing-fast: 0.2s;
+      --timing-medium: 0.4s;
+      --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* ==================== BASIC RESET ==================== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: sans-serif;
+      padding: 2rem;
+    }
+
+    /* ==================== ELEMENT 1: ROTATING LOGO ==================== */
+    /* Purpose: Demonstrates a continuous looping keyframe animation
+       Techniques: @keyframes, animation properties, transform rotation
+       This is a self-contained animated logo that rotates infinitely */
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      position: relative;
+      margin: 2rem;
+    }
+
+    /* Outer rotating ring */
+    .logo::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 4px solid transparent;
+      border-top-color: var(--primary-color);
+      border-right-color: var(--secondary-color);
+      animation: rotate 2s linear infinite;
+    }
+
+    /* Inner pulsing circle */
+    .logo::after {
+      content: '';
+      position: absolute;
+      inset: 15px;
+      border-radius: 50%;
+      background: var(--primary-color);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    /* Keyframe for continuous rotation */
+    @keyframes rotate {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    /* Keyframe for pulsing scale effect */
+    @keyframes pulse {
+      0%, 100% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(0.85);
+      }
+    }
+
+    /* ==================== ELEMENT 2: INTERACTIVE BUTTON ==================== */
+    /* Purpose: Demonstrates hover and active state transitions
+       Techniques: transitions, transforms (scale, translateY), box-shadow
+       Smooth feedback for different interaction states */
+
+    .btn {
+      padding: 1rem 2rem;
+      border: none;
+      border-radius: 0.5rem;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--primary-color);
+      color: white;
+      margin: 2rem;
+      transition: all var(--timing-medium) var(--ease-smooth);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Hover state - elevate and scale up */
+    .btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Active state - press down effect */
+    .btn:active {
+      transform: translateY(-1px) scale(0.98);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      transition-duration: var(--timing-fast);
+    }
+
+    /* ==================== ELEMENT 3: NOTIFICATION ANIMATION ==================== */
+    /* Purpose: Demonstrates a triggered, one-time animation sequence
+       Techniques: @keyframes with multiple stages, :checked pseudo-class
+       This creates an entrance and exit animation triggered by a checkbox */
+
+    /* Hidden checkbox to trigger animation without JavaScript */
+    .notification-trigger {
+      display: none;
+    }
+
+    .trigger-label {
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background: var(--primary-color);
+      color: white;
+      border-radius: 0.5rem;
+      cursor: pointer;
+      margin: 2rem;
+    }
+
+    .notification {
+      opacity: 0;
+      transform: translateY(-20px);
+      pointer-events: none;
+      background: white;
+      padding: 1rem 1.5rem;
+      border-radius: 0.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      border-left: 4px solid var(--success-color);
+      margin: 2rem;
+      max-width: 400px;
+    }
+
+    /* When checkbox is checked, trigger the animation */
+    .notification-trigger:checked ~ .notification {
+      animation: slideInOut 4s var(--ease-smooth) forwards;
+    }
+
+    /* Keyframe animation: slide in, stay, fade out */
+    @keyframes slideInOut {
+      0% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      15% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      85% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <h1>Microinteractions Assignment</h1>
+
+  <!-- ELEMENT 1: LOOPING ANIMATION -->
+  <h2>1. Logo (Looping Animation)</h2>
+  <div class="logo"></div>
+
+  <!-- ELEMENT 2: INTERACTIVE BUTTON -->
+  <h2>2. Button (Hover & Active States)</h2>
+  <button class="btn">Click Me</button>
+
+  <!-- ELEMENT 3: TRIGGERED ANIMATION -->
+  <h2>3. Notification (Triggered Animation)</h2>
+  <label for="notif-trigger" class="trigger-label">Show Notification</label>
+  <input type="checkbox" id="notif-trigger" class="notification-trigger">
+  <div class="notification">
+    Success! Your action was completed.
+  </div>
+</body>
+</html>
